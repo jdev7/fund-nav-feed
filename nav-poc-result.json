@@ -1,0 +1,34 @@
+{
+  "purpose": "manual connectivity proof; not an automatically refreshed feed",
+  "runId": 50888383637,
+  "quotes": [
+    {
+      "isin": "IE00BYX5MX67",
+      "price": 16.9263,
+      "asOf": "2026-12-18",
+      "currency": "EUR",
+      "retrievedAt": "2026-12-21T20:10:01.689Z",
+      "source": "https://www.fondosfidelity.es",
+      "attempts": [
+        {
+          "source": "https://www.fondosfidelity.es",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "isin": "IE00BH65QK91",
+      "price": 105.3247,
+      "asOf": "2026-12-18",
+      "currency": "EUR",
+      "retrievedAt": "2026-12-21T20:10:02.321Z",
+      "source": "https://www.es.vanguard",
+      "attempts": [
+        {
+          "source": "https://www.es.vanguard",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}
