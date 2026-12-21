@@ -5,13 +5,13 @@ On-demand publication of official fund NAVs from Fidelity and Vanguard using Git
 ## Read a NAV by ISIN
 
 ```text
-GET https://raw.githubusercontent.com/jdev7/nav-feed-poc/main/nav/<ISIN>.json
+GET https://raw.githubusercontent.com/jdev7/official-nav-feed/main/nav/<ISIN>.json
 ```
 
 The cached snapshot is publicly readable. To read the most recent published revision without relying on the raw CDN, use the GitHub API:
 
 ```text
-GET https://api.github.com/repos/jdev7/nav-feed-poc/contents/nav/<ISIN>.json?ref=main
+GET https://api.github.com/repos/jdev7/official-nav-feed/contents/nav/<ISIN>.json?ref=main
 Accept: application/vnd.github.raw+json
 ```
 
@@ -22,20 +22,20 @@ The snapshot contains `isin`, `runId`, `runAttempt`, `completedAt`, `status`, `q
 GitHub Actions is a job runner. The workflow is manual, with no scheduled runs. From GitHub, select **Actions → Refresh official NAV → Run workflow** on `main` and enter an ISIN, or use:
 
 ```bash
-gh workflow run refresh-nav.yml --repo jdev7/nav-feed-poc --ref main -f isins=IE0007987708
+gh workflow run refresh-nav.yml --repo jdev7/official-nav-feed --ref main -f isins=IE0007987708
 ```
 
 For an API client:
 
 ```http
-POST /repos/jdev7/nav-feed-poc/actions/workflows/refresh-nav.yml/dispatches
+POST /repos/jdev7/official-nav-feed/actions/workflows/refresh-nav.yml/dispatches
 Authorization: Bearer <repository-scoped-token>
 Content-Type: application/json
 
 {"ref":"main","inputs":{"isins":"IE0007987708"}}
 ```
 
-Supply a fine-grained token limited to this repository with **Actions: Read and write** and **Contents: Read-only**. The `isins` input accepts a single ISIN or a comma-separated batch of up to ten. The dispatch API returns the run ID. Poll `GET /repos/jdev7/nav-feed-poc/actions/runs/{run_id}` until the run completes. The workflow publishes all requested JSON files in one commit before reporting completion. Read the file for each requested ISIN and match its `runId` and `runAttempt` to the completed run; a later run may already have published a newer snapshot. Keep the existing quote visible while the workflow is running and bound the client's wait. If a timeout occurs, the client can retrieve the result on a subsequent request.
+Supply a fine-grained token limited to this repository with **Actions: Read and write** and **Contents: Read-only**. The `isins` input accepts a single ISIN or a comma-separated batch of up to ten. The dispatch API returns the run ID. Poll `GET /repos/jdev7/official-nav-feed/actions/runs/{run_id}` until the run completes. The workflow publishes all requested JSON files in one commit before reporting completion. Read the file for each requested ISIN and match its `runId` and `runAttempt` to the completed run; a later run may already have published a newer snapshot. Keep the existing quote visible while the workflow is running and bound the client's wait. If a timeout occurs, the client can retrieve the result on a subsequent request.
 
 Only public ISINs and quotations are submitted to the workflow; no spreadsheet credentials or financial holdings are required. The ephemeral built-in `GITHUB_TOKEN` writes only to this repository. Requests and results in this public repository are publicly visible.
 
