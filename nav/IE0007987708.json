@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "isin": "IE0007987708",
+  "runId": "50892334919",
+  "runAttempt": "1",
+  "completedAt": "2026-12-21T20:31:01.870Z",
+  "status": "ok",
+  "quote": {
+    "isin": "IE0007987708",
+    "price": 42.651,
+    "asOf": "2026-12-18",
+    "currency": "EUR",
+    "retrievedAt": "2026-12-21T20:31:01.573Z",
+    "source": "https://www.es.vanguard"
+  },
+  "attempts": [
+    {
+      "source": "https://www.fondosfidelity.es",
+      "stage": "nav",
+      "httpStatus": 200,
+      "error": "ISIN not found or no NAV"
+    },
+    {
+      "source": "https://www.fidelity.ch",
+      "stage": "nav",
+      "httpStatus": 200,
+      "error": "ISIN not found or no NAV"
+    },
+    {
+      "source": "https://www.es.vanguard",
+      "stage": "catalog",
+      "httpStatus": 200
+    },
+    {
+      "source": "https://www.es.vanguard",
+      "stage": "identifiers",
+      "httpStatus": 200
+    },
+    {
+      "source": "https://www.es.vanguard",
+      "stage": "nav",
+      "httpStatus": 200
+    }
+  ]
+}
