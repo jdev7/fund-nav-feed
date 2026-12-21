@@ -1,0 +1,37 @@
+name: Refresh official NAV
+on:
+  workflow_dispatch:
+    inputs:
+      isins:
+        description: One ISIN or a comma-separated list (up to 10)
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: official-nav-publication
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Fetch and validate official NAVs
+        env:
+          NAV_ISINS: ${{ inputs.isins }}
+        run: node refresh.mjs
+      - name: Publish latest snapshots
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add nav/
+          git commit -m "Refresh official NAV (run ${GITHUB_RUN_ID}/${GITHUB_RUN_ATTEMPT})"
+          git push origin HEAD:main
