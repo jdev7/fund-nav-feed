@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "isin": "IE00BYX5MX67",
-  "runId": "51329081588",
+  "runId": "51684102153",
   "runAttempt": "1",
-  "completedAt": "2026-12-23T12:12:04.276Z",
+  "completedAt": "2026-12-24T23:11:24.719Z",
   "status": "ok",
   "quote": {
     "isin": "IE00BYX5MX67",
-    "price": 16.9292,
-    "asOf": "2026-12-22",
+    "price": 17.1212,
+    "asOf": "2026-12-23",
     "currency": "EUR",
-    "retrievedAt": "2026-12-23T12:12:03.507Z",
+    "retrievedAt": "2026-12-24T23:11:22.555Z",
     "source": "https://www.fondosfidelity.es"
   },
   "attempts": [

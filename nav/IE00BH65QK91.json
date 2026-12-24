@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "isin": "IE00BH65QK91",
-  "runId": "51329081588",
+  "runId": "51684102153",
   "runAttempt": "1",
-  "completedAt": "2026-12-23T12:12:04.276Z",
+  "completedAt": "2026-12-24T23:11:24.719Z",
   "status": "ok",
   "quote": {
     "isin": "IE00BH65QK91",
-    "price": 105.2803,
-    "asOf": "2026-12-22",
+    "price": 105.2499,
+    "asOf": "2026-12-23",
     "currency": "EUR",
-    "retrievedAt": "2026-12-23T12:12:04.276Z",
+    "retrievedAt": "2026-12-24T23:11:24.719Z",
     "source": "https://www.es.vanguard"
   },
   "attempts": [
