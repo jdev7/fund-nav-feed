@@ -1,23 +1,24 @@
 {
   "schemaVersion": 1,
   "isin": "IE00BH65QK91",
-  "runId": "51942732458",
+  "runId": "52350657533",
   "runAttempt": "1",
-  "completedAt": "2026-12-26T11:43:08.475Z",
+  "completedAt": "2026-12-28T17:45:33.883Z",
   "status": "ok",
   "quote": {
     "isin": "IE00BH65QK91",
     "price": 105.2735,
     "asOf": "2026-12-24",
     "currency": "EUR",
-    "retrievedAt": "2026-12-26T11:43:08.475Z",
+    "retrievedAt": "2026-12-28T17:45:33.883Z",
     "source": "https://www.es.vanguard"
   },
   "attempts": [
     {
       "source": "https://www.fondosfidelity.es",
       "stage": "nav",
-      "error": "The operation was aborted due to timeout"
+      "httpStatus": 200,
+      "error": "ISIN not found or no NAV"
     },
     {
       "source": "https://www.fidelity.ch",
